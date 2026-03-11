@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import ViTVisualizer from './visualizations/ViTVisualizer.jsx';
+import SwinViz from './visualizations/SwinViz.jsx';
 
 // ─── Gallery Shell ──────────────────────────────────────────────────────────
 
@@ -21,6 +22,24 @@ const VISUALIZATIONS = [
     ],
     component: ViTVisualizer,
     accentColor: "#7c6af7",
+  },
+  {
+    id: "swin",
+    title: "Swin Transformer",
+    subtitle: "How hierarchical windows brought CNNs' best ideas into the transformer era",
+    tags: ["Deep Learning", "Computer Vision", "Hierarchical"],
+    difficulty: "Advanced",
+    readTime: "10 min",
+    published: "2026",
+    description: `The Swin Transformer addresses ViT's key limitations — quadratic complexity and single-scale features — by introducing shifted windows and a hierarchical stage design. Instead of attending globally across all patches, Swin restricts attention to local windows and alternates between regular and shifted partitions to enable cross-window connectivity. This produces a multi-scale feature pyramid natively usable as a backbone for detection and segmentation, not just classification.`,
+    keyInsights: [
+      "Window-based attention reduces complexity from O(n²) to O(n)",
+      "Shifted windows connect neighbouring regions every two layers",
+      "Patch merging creates a 4-stage hierarchy (56×56 → 7×7 tokens)",
+      "Relative position bias generalises better than absolute encodings",
+    ],
+    component: SwinViz,
+    accentColor: "#e8a030",
   },
   // Add more visualizations here...
 ];
@@ -77,7 +96,7 @@ function VisualizationCard({ viz, onOpen }) {
           {viz.tags.map(t => <TagPill key={t} tag={t} color={viz.accentColor} />)}
         </div>
         <div style={{ display:"flex", gap:12, fontSize:11, color:GALLERY_COLORS.muted, fontFamily:"'DM Mono','Courier New',monospace" }}>
-          <span>⏱ {viz.readTime}</span>
+          <span style={{ whiteSpace:"nowrap" }}>⏱ {viz.readTime}</span>
           <span style={{ color: viz.accentColor + "cc", background:`${viz.accentColor}15`, padding:"2px 8px", borderRadius:10 }}>{viz.difficulty}</span>
         </div>
       </div>
@@ -249,7 +268,7 @@ export default function Gallery() {
       </div>
 
       {/* Grid */}
-      <main style={{ maxWidth:1400, margin:"0 auto", padding:"0 48px 80px", display:"grid", gridTemplateColumns:"repeat(auto-fill, minmax(420px, 1fr))", gap:24 }}>
+      <main style={{ maxWidth:1200, margin:"0 auto", padding:"0 48px 80px", display:"grid", gridTemplateColumns:"repeat(auto-fill, minmax(420px, 1fr))", gap:24 }}>
         {VISUALIZATIONS.map(viz => (
           <VisualizationCard key={viz.id} viz={viz} onOpen={setOpenId} />
         ))}
